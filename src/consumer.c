@@ -27,6 +27,7 @@ static BufferResult run_normal_step(ConsumerArgs *c) {
 
     int processed = process_item(c, item);
 
+    /* Hedef tampon yalnızca tüketici-üreticide vardır (ör. B>C3>A); düz tüketicide NULL'dır */
     if (c->output_buffer != NULL) {
         rc = buffer_push(c->output_buffer, &c->ctx, processed);
     }
@@ -80,6 +81,7 @@ static BufferResult run_deadlock_step(ConsumerArgs *c) {
             buffer_put_locked(out, ctx, item + 1);
             buffer_unlock(out, ctx);
             buffer_unlock(in, ctx);
+            /* Kilitler bırakıldıktan sonra haber ver: uyanan iş parçacığı bu kilitlere takılmaz */
             buffer_signal_item(out);
             buffer_signal_slot(in);
             buffer_record_wait(ctx, waited);
@@ -99,6 +101,7 @@ static BufferResult run_deadlock_step(ConsumerArgs *c) {
         }
         /* Aynı döngünün hemen yeniden kurulmaması için kısa bir süre bekle */
         sleep_ms(2 * c->config->interval_ms);
+        /* Geri çekilme hata değildir: BUF_OK dönünce ana döngü adımı yeniden dener */
         return BUF_OK;
     }
     return rc;
