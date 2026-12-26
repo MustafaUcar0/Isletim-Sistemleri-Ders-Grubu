@@ -1,0 +1,10 @@
+# Derleme ürünleri
+os_sim
+test_parser
+test_buffer
+test_deadlock
+*.exe
+*.o
+
+# Büyük boyutlu tam loglar
+outputs/*_tam_log.txt
