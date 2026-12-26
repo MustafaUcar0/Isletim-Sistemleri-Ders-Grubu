@@ -1,0 +1,638 @@
+$ ./os_sim configs/extra_no_nested_locks.cfg
+[     0.02 ms] [BİLGİ   ] Sistem başlatılıyor (yapılandırma: configs/extra_no_nested_locks.cfg, süre: 60 sn)
+[     0.08 ms] [BİLGİ   ] Kilitlenme izleyici başlatıldı (periyot: 200 ms, çözme: açık).
+[     0.09 ms] [BİLGİ   ] Üretici P1 başlatıldı -> A (aralık: 10 ms)
+[     0.10 ms] [BİLGİ   ] Üretici P2 başlatıldı -> A (aralık: 10 ms)
+[     0.13 ms] [BİLGİ   ] Üretici P3 başlatıldı -> B (aralık: 10 ms)
+[     0.15 ms] [BİLGİ   ] Üretici P4 başlatıldı -> B (aralık: 10 ms)
+[     0.16 ms] [BİLGİ   ] Tüketici-Üretici C1 başlatıldı: A -> B (süre: 10 ms)
+[     0.17 ms] [BEKLEME ] İş parçacığı C1, A için bekliyor (tampon boş)
+[     0.21 ms] [BİLGİ   ] Tüketici-Üretici C2 başlatıldı: A -> B (süre: 10 ms)
+[     0.21 ms] [BEKLEME ] İş parçacığı C2, A için bekliyor (tampon boş)
+[     0.23 ms] [BİLGİ   ] Tüketici-Üretici C3 başlatıldı: B -> A (süre: 10 ms)
+[     0.23 ms] [BEKLEME ] İş parçacığı C3, B için bekliyor (tampon boş)
+[     0.25 ms] [BİLGİ   ] Tüketici-Üretici C4 başlatıldı: B -> A (süre: 10 ms)
+[     0.25 ms] [BEKLEME ] İş parçacığı C4, B için bekliyor (tampon boş)
+[     0.26 ms] [BİLGİ   ] Tüketici C5 başlatıldı <- A (süre: 10 ms)
+[     0.26 ms] [BEKLEME ] İş parçacığı C5, A için bekliyor (tampon boş)
+[    10.18 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[    10.20 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2000001 değerini üretti (Doluluk: 1/5)
+[    10.20 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[    10.20 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini aldı
+[    10.21 ms] [ÜRETİM  ] İş parçacığı P3 -> B tamponuna 3000001 değerini üretti (Doluluk: 1/5)
+[    10.21 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini bıraktı
+[    10.21 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[    10.21 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000001 değerini üretti (Doluluk: 2/5)
+[    10.21 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[    10.21 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini aldı
+[    10.21 ms] [ÜRETİM  ] İş parçacığı P4 -> B tamponuna 4000001 değerini üretti (Doluluk: 2/5)
+[    10.21 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini bıraktı
+[    10.21 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini aldı
+[    10.21 ms] [TÜKETİM ] İş parçacığı C1 <- A tamponundan 2000001 değerini tüketti (Doluluk: 1/5)
+[    10.22 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini bıraktı
+[    10.22 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[    10.22 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini aldı
+[    10.22 ms] [BEKLEME ] İş parçacığı C4, B_mutex için bekliyor (kilit başka iş parçacığında)
+[    10.22 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 3000001 değerini tüketti (Doluluk: 1/5)
+[    10.22 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[    10.24 ms] [TÜKETİM ] İş parçacığı C2 <- A tamponundan 1000001 değerini tüketti (Doluluk: 0/5)
+[    10.24 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini bıraktı
+[    10.24 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[    10.24 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 4000001 değerini tüketti (Doluluk: 0/5)
+[    10.24 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[    20.30 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[    20.30 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000002 değerini üretti (Doluluk: 1/5)
+[    20.30 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[    20.31 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini aldı
+[    20.31 ms] [ÜRETİM  ] İş parçacığı C1 -> B tamponuna 2000002 değerini üretti (Doluluk: 1/5)
+[    20.31 ms] [BEKLEME ] İş parçacığı C2, B_mutex için bekliyor (kilit başka iş parçacığında)
+[    20.31 ms] [BEKLEME ] İş parçacığı P4, B_mutex için bekliyor (kilit başka iş parçacığında)
+[    20.34 ms] [BEKLEME ] İş parçacığı C4, A_mutex için bekliyor (kilit başka iş parçacığında)
+[    20.34 ms] [BEKLEME ] İş parçacığı P3, B_mutex için bekliyor (kilit başka iş parçacığında)
+[    20.34 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini bıraktı
+[    20.34 ms] [BEKLEME ] İş parçacığı C5, A_mutex için bekliyor (kilit başka iş parçacığında)
+[    20.36 ms] [BEKLEME ] İş parçacığı C1, A için bekliyor (tampon boş)
+[    20.39 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini aldı
+[    20.39 ms] [ÜRETİM  ] İş parçacığı C2 -> B tamponuna 1000002 değerini üretti (Doluluk: 2/5)
+[    20.39 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini bıraktı
+[    20.40 ms] [BEKLEME ] İş parçacığı C2, A için bekliyor (tampon boş)
+[    20.40 ms] [BEKLEME ] İş parçacığı P2, A_mutex için bekliyor (kilit başka iş parçacığında)
+[    20.40 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[    20.41 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini aldı
+[    20.41 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 3000002 değerini üretti (Doluluk: 2/5)
+[    20.42 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[    20.42 ms] [BEKLEME ] İş parçacığı C3, B_mutex için bekliyor (kilit başka iş parçacığında)
+[    20.42 ms] [ÜRETİM  ] İş parçacığı P4 -> B tamponuna 4000002 değerini üretti (Doluluk: 3/5)
+[    20.42 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini bıraktı
+[    20.43 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[    20.43 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 4000002 değerini üretti (Doluluk: 3/5)
+[    20.43 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[    20.43 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini aldı
+[    20.43 ms] [ÜRETİM  ] İş parçacığı P3 -> B tamponuna 3000002 değerini üretti (Doluluk: 4/5)
+[    20.43 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini bıraktı
+[    20.43 ms] [BEKLEME ] İş parçacığı C4, B_mutex için bekliyor (kilit başka iş parçacığında)
+[    20.43 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[    20.43 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 2000002 değerini tüketti (Doluluk: 3/5)
+[    20.43 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[    20.43 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini aldı
+[    20.43 ms] [TÜKETİM ] İş parçacığı C1 <- A tamponundan 1000002 değerini tüketti (Doluluk: 2/5)
+[    20.43 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini bıraktı
+[    20.43 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[    20.43 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 3000002 değerini tüketti (Doluluk: 1/5)
+[    20.43 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[    20.44 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[    20.44 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2000002 değerini üretti (Doluluk: 2/5)
+[    20.44 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[    20.44 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[    20.44 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 1000002 değerini tüketti (Doluluk: 2/5)
+[    20.44 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[    20.44 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini aldı
+[    20.44 ms] [TÜKETİM ] İş parçacığı C2 <- A tamponundan 4000002 değerini tüketti (Doluluk: 1/5)
+[    20.44 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini bıraktı
+[    30.41 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[    30.41 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000003 değerini üretti (Doluluk: 2/5)
+[    30.41 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[    30.51 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini aldı
+[    30.51 ms] [ÜRETİM  ] İş parçacığı P3 -> B tamponuna 3000003 değerini üretti (Doluluk: 3/5)
+[    30.52 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini bıraktı
+[    30.52 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini aldı
+[    30.52 ms] [ÜRETİM  ] İş parçacığı P4 -> B tamponuna 4000003 değerini üretti (Doluluk: 4/5)
+[    30.52 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini bıraktı
+[    30.55 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[    30.55 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 1000003 değerini üretti (Doluluk: 3/5)
+[    30.55 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[    30.55 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[    30.55 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 4000002 değerini tüketti (Doluluk: 3/5)
+[    30.55 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[    30.55 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[    30.55 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2000003 değerini üretti (Doluluk: 4/5)
+[    30.55 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[    30.56 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini aldı
+[    30.56 ms] [ÜRETİM  ] İş parçacığı C2 -> B tamponuna 4000003 değerini üretti (Doluluk: 4/5)
+[    30.56 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini bıraktı
+[    30.56 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini aldı
+[    30.56 ms] [TÜKETİM ] İş parçacığı C2 <- A tamponundan 2000002 değerini tüketti (Doluluk: 3/5)
+[    30.56 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini bıraktı
+[    30.56 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[    30.56 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini aldı
+[    30.57 ms] [ÜRETİM  ] İş parçacığı C1 -> B tamponuna 1000003 değerini üretti (Doluluk: 5/5)
+[    30.57 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini bıraktı
+[    30.57 ms] [BEKLEME ] İş parçacığı C1, A_mutex için bekliyor (kilit başka iş parçacığında)
+[    30.58 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 2000003 değerini üretti (Doluluk: 4/5)
+[    30.58 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[    30.59 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[    30.59 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 3000002 değerini tüketti (Doluluk: 4/5)
+[    30.59 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[    30.59 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini aldı
+[    30.59 ms] [TÜKETİM ] İş parçacığı C1 <- A tamponundan 1000003 değerini tüketti (Doluluk: 3/5)
+[    30.59 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini bıraktı
+[    30.59 ms] [BEKLEME ] İş parçacığı C5, A_mutex için bekliyor (kilit başka iş parçacığında)
+[    30.59 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[    30.59 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1000003 değerini tüketti (Doluluk: 2/5)
+[    30.59 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[    40.49 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[    40.49 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000004 değerini üretti (Doluluk: 3/5)
+[    40.49 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[    40.60 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini aldı
+[    40.60 ms] [ÜRETİM  ] İş parçacığı P3 -> B tamponuna 3000004 değerini üretti (Doluluk: 5/5)
+[    40.60 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini bıraktı
+[    40.60 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[    40.61 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 3000003 değerini üretti (Doluluk: 4/5)
+[    40.61 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[    40.61 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[    40.61 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 3000003 değerini tüketti (Doluluk: 4/5)
+[    40.61 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[    40.65 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[    40.65 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2000004 değerini üretti (Doluluk: 5/5)
+[    40.65 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[    40.65 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini aldı
+[    40.65 ms] [ÜRETİM  ] İş parçacığı C2 -> B tamponuna 2000003 değerini üretti (Doluluk: 5/5)
+[    40.65 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini bıraktı
+[    40.65 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini aldı
+[    40.65 ms] [TÜKETİM ] İş parçacığı C2 <- A tamponundan 2000003 değerini tüketti (Doluluk: 4/5)
+[    40.65 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini bıraktı
+[    40.65 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[    40.66 ms] [BEKLEME ] İş parçacığı C5, A_mutex için bekliyor (kilit başka iş parçacığında)
+[    40.66 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 4000003 değerini üretti (Doluluk: 5/5)
+[    40.66 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[    40.66 ms] [BEKLEME ] İş parçacığı C1, B için bekliyor (tampon dolu)
+[    40.66 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[    40.66 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 4000003 değerini tüketti (Doluluk: 4/5)
+[    40.66 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[    40.66 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[    40.66 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 2000003 değerini tüketti (Doluluk: 4/5)
+[    40.66 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[    40.66 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini aldı
+[    40.67 ms] [ÜRETİM  ] İş parçacığı C1 -> B tamponuna 1000004 değerini üretti (Doluluk: 5/5)
+[    40.67 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini bıraktı
+[    40.67 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini aldı
+[    40.67 ms] [TÜKETİM ] İş parçacığı C1 <- A tamponundan 1000004 değerini tüketti (Doluluk: 3/5)
+[    40.67 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini bıraktı
+[    40.67 ms] [BEKLEME ] İş parçacığı P4, B için bekliyor (tampon dolu)
+[    50.57 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[    50.57 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000005 değerini üretti (Doluluk: 4/5)
+[    50.57 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[    50.68 ms] [BEKLEME ] İş parçacığı P3, B için bekliyor (tampon dolu)
+[    50.68 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[    50.69 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 4000004 değerini üretti (Doluluk: 5/5)
+[    50.69 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[    50.69 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[    50.69 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 4000003 değerini tüketti (Doluluk: 4/5)
+[    50.69 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[    50.72 ms] [BEKLEME ] İş parçacığı C4, A için bekliyor (tampon dolu)
+[    50.73 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini aldı
+[    50.73 ms] [ÜRETİM  ] İş parçacığı P4 -> B tamponuna 4000004 değerini üretti (Doluluk: 5/5)
+[    50.73 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini bıraktı
+[    50.73 ms] [BEKLEME ] İş parçacığı C2, B için bekliyor (tampon dolu)
+[    50.73 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[    50.74 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 3000003 değerini tüketti (Doluluk: 4/5)
+[    50.74 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[    50.74 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[    50.74 ms] [BEKLEME ] İş parçacığı C1, B için bekliyor (tampon dolu)
+[    50.74 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2000005 değerini üretti (Doluluk: 5/5)
+[    50.75 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[    60.64 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[    60.81 ms] [BEKLEME ] İş parçacığı P4, B için bekliyor (tampon dolu)
+[    60.86 ms] [BEKLEME ] İş parçacığı C3, A için bekliyor (tampon dolu)
+[    60.87 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[    60.88 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 2000004 değerini tüketti (Doluluk: 4/5)
+[    60.88 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[    60.89 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[    60.89 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2000006 değerini üretti (Doluluk: 5/5)
+[    60.89 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[    71.04 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[    71.05 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 4000003 değerini tüketti (Doluluk: 4/5)
+[    71.05 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[    71.06 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[    71.06 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000006 değerini üretti (Doluluk: 5/5)
+[    71.06 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[    71.06 ms] [BEKLEME ] İş parçacığı P2, A için bekliyor (tampon dolu)
+[    81.15 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[    81.15 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1000005 değerini tüketti (Doluluk: 4/5)
+[    81.15 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[    81.16 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[    81.16 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 4000004 değerini üretti (Doluluk: 5/5)
+[    81.16 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[    81.18 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[    81.18 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[    81.18 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 1000003 değerini tüketti (Doluluk: 4/5)
+[    81.18 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[    81.22 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini aldı
+[    81.22 ms] [ÜRETİM  ] İş parçacığı P3 -> B tamponuna 3000005 değerini üretti (Doluluk: 5/5)
+[    81.22 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini bıraktı
+[    91.25 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[    91.25 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 4000004 değerini tüketti (Doluluk: 4/5)
+[    91.25 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[    91.26 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[    91.26 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 3000004 değerini üretti (Doluluk: 5/5)
+[    91.26 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[    91.26 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[    91.26 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 3000004 değerini tüketti (Doluluk: 4/5)
+[    91.27 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[    91.27 ms] [BEKLEME ] İş parçacığı C3, A için bekliyor (tampon dolu)
+[    91.30 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini aldı
+[    91.30 ms] [ÜRETİM  ] İş parçacığı C2 -> B tamponuna 2000004 değerini üretti (Doluluk: 5/5)
+[    91.30 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini bıraktı
+[    91.30 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini aldı
+[    91.30 ms] [TÜKETİM ] İş parçacığı C2 <- A tamponundan 2000005 değerini tüketti (Doluluk: 4/5)
+[    91.30 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini bıraktı
+[    91.31 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[    91.31 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 1000004 değerini üretti (Doluluk: 5/5)
+[    91.32 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[    91.32 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[    91.32 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 2000003 değerini tüketti (Doluluk: 4/5)
+[    91.32 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[    91.34 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini aldı
+[    91.34 ms] [ÜRETİM  ] İş parçacığı P3 -> B tamponuna 3000006 değerini üretti (Doluluk: 5/5)
+[    91.34 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini bıraktı
+[   101.36 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   101.36 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 2000006 değerini tüketti (Doluluk: 4/5)
+[   101.36 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   101.37 ms] [BEKLEME ] İş parçacığı C2, B için bekliyor (tampon dolu)
+[   101.37 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[   101.37 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 3000005 değerini üretti (Doluluk: 5/5)
+[   101.37 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[   101.37 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[   101.37 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 1000004 değerini tüketti (Doluluk: 4/5)
+[   101.37 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[   101.40 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini aldı
+[   101.40 ms] [ÜRETİM  ] İş parçacığı P3 -> B tamponuna 3000007 değerini üretti (Doluluk: 5/5)
+[   101.40 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini bıraktı
+[   101.40 ms] [BEKLEME ] İş parçacığı C3, A için bekliyor (tampon dolu)
+[   111.44 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   111.45 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1000006 değerini tüketti (Doluluk: 4/5)
+[   111.45 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   111.45 ms] [BEKLEME ] İş parçacığı P3, B için bekliyor (tampon dolu)
+[   111.45 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[   111.45 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 1000005 değerini üretti (Doluluk: 5/5)
+[   111.45 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[   111.45 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[   111.46 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 4000004 değerini tüketti (Doluluk: 4/5)
+[   111.46 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[   111.47 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini aldı
+[   111.47 ms] [ÜRETİM  ] İş parçacığı C1 -> B tamponuna 1000005 değerini üretti (Doluluk: 5/5)
+[   111.47 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini bıraktı
+[   111.47 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini aldı
+[   111.47 ms] [TÜKETİM ] İş parçacığı C1 <- A tamponundan 4000004 değerini tüketti (Doluluk: 4/5)
+[   111.47 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini bıraktı
+[   111.49 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[   111.49 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000007 değerini üretti (Doluluk: 5/5)
+[   111.49 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[   121.56 ms] [BEKLEME ] İş parçacığı C4, A için bekliyor (tampon dolu)
+[   121.59 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   121.59 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 3000004 değerini tüketti (Doluluk: 4/5)
+[   121.59 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   121.59 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[   121.59 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 2000004 değerini üretti (Doluluk: 5/5)
+[   121.60 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[   121.60 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[   121.60 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 3000005 değerini tüketti (Doluluk: 4/5)
+[   121.61 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[   121.61 ms] [BEKLEME ] İş parçacığı C1, B için bekliyor (tampon dolu)
+[   121.61 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini aldı
+[   121.62 ms] [ÜRETİM  ] İş parçacığı C2 -> B tamponuna 2000006 değerini üretti (Doluluk: 5/5)
+[   121.62 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini bıraktı
+[   121.63 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini aldı
+[   121.63 ms] [TÜKETİM ] İş parçacığı C2 <- A tamponundan 1000004 değerini tüketti (Doluluk: 4/5)
+[   121.63 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini bıraktı
+[   121.64 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[   121.64 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[   121.64 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000008 değerini üretti (Doluluk: 5/5)
+[   121.65 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[   131.68 ms] [BEKLEME ] İş parçacığı C3, A için bekliyor (tampon dolu)
+[   131.77 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   131.78 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 3000005 değerini tüketti (Doluluk: 4/5)
+[   131.78 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   131.78 ms] [BEKLEME ] İş parçacığı C2, B için bekliyor (tampon dolu)
+[   131.79 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[   131.79 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000009 değerini üretti (Doluluk: 5/5)
+[   131.79 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[   141.91 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   141.91 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1000005 değerini tüketti (Doluluk: 4/5)
+[   141.92 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   141.93 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[   141.93 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[   141.93 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000010 değerini üretti (Doluluk: 5/5)
+[   141.93 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[   152.00 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[   152.02 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   152.02 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1000007 değerini tüketti (Doluluk: 4/5)
+[   152.02 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   152.04 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[   152.05 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 3000006 değerini üretti (Doluluk: 5/5)
+[   152.05 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[   152.05 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[   152.05 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 2000004 değerini tüketti (Doluluk: 4/5)
+[   152.05 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[   152.07 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini aldı
+[   152.07 ms] [ÜRETİM  ] İş parçacığı P4 -> B tamponuna 4000005 değerini üretti (Doluluk: 5/5)
+[   152.07 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini bıraktı
+[   162.13 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   162.13 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 2000004 değerini tüketti (Doluluk: 4/5)
+[   162.13 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   162.14 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[   162.14 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 4000005 değerini üretti (Doluluk: 5/5)
+[   162.14 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[   162.14 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[   162.14 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 3000006 değerini tüketti (Doluluk: 4/5)
+[   162.15 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[   162.15 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini aldı
+[   162.15 ms] [ÜRETİM  ] İş parçacığı P3 -> B tamponuna 3000008 değerini üretti (Doluluk: 5/5)
+[   162.15 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini bıraktı
+[   162.16 ms] [BEKLEME ] İş parçacığı C3, A için bekliyor (tampon dolu)
+[   162.16 ms] [BEKLEME ] İş parçacığı P4, B için bekliyor (tampon dolu)
+[   172.22 ms] [BEKLEME ] İş parçacığı P3, B için bekliyor (tampon dolu)
+[   172.24 ms] [BEKLEME ] İş parçacığı C4, A için bekliyor (tampon dolu)
+[   172.25 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   172.25 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1000008 değerini tüketti (Doluluk: 4/5)
+[   172.25 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   172.25 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[   172.26 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2000007 değerini üretti (Doluluk: 5/5)
+[   172.26 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[   182.35 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   182.35 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1000009 değerini tüketti (Doluluk: 4/5)
+[   182.35 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   182.44 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[   182.45 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000011 değerini üretti (Doluluk: 5/5)
+[   182.45 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[   182.45 ms] [BEKLEME ] İş parçacığı P2, A için bekliyor (tampon dolu)
+[   192.45 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   192.46 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1000010 değerini tüketti (Doluluk: 4/5)
+[   192.46 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   192.53 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[   192.53 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 2000005 değerini üretti (Doluluk: 5/5)
+[   192.53 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[   192.53 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[   192.53 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 3000007 değerini tüketti (Doluluk: 4/5)
+[   192.53 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[   192.54 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[   192.56 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini aldı
+[   192.56 ms] [ÜRETİM  ] İş parçacığı C1 -> B tamponuna 4000005 değerini üretti (Doluluk: 5/5)
+[   192.56 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini bıraktı
+[   192.56 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini aldı
+[   192.56 ms] [TÜKETİM ] İş parçacığı C1 <- A tamponundan 3000006 değerini tüketti (Doluluk: 4/5)
+[   192.56 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini bıraktı
+[   192.58 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[   192.58 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 3000007 değerini üretti (Doluluk: 5/5)
+[   192.58 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[   192.58 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[   192.58 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 1000005 değerini tüketti (Doluluk: 4/5)
+[   192.58 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[   192.60 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini aldı
+[   192.60 ms] [ÜRETİM  ] İş parçacığı C2 -> B tamponuna 1000005 değerini üretti (Doluluk: 5/5)
+[   192.60 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini bıraktı
+[   192.60 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini aldı
+[   192.60 ms] [TÜKETİM ] İş parçacığı C2 <- A tamponundan 4000005 değerini tüketti (Doluluk: 4/5)
+[   192.62 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini bıraktı
+[   192.64 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[   192.64 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2000008 değerini üretti (Doluluk: 5/5)
+[   192.64 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[   202.55 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[   202.55 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 2000007 değerini tüketti (Doluluk: 4/5)
+[   202.55 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[   202.59 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[   202.59 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1000012 değerini üretti (Doluluk: 5/5)
+[   202.59 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[   202.63 ms] [BEKLEME ] İş parçacığı C3, A için bekliyor (tampon dolu)
+[   202.67 ms] [BEKLEME ] İş parçacığı C4, A için bekliyor (tampon dolu)
+[   202.67 ms] [BEKLEME ] İş parçacığı C2, B için bekliyor (tampon dolu)
+[   202.72 ms] [BEKLEME ] İş parçacığı C1, B için bekliyor (tampon dolu)
+[   202.73 ms] [BEKLEME ] İş parçacığı P2, A için bekliyor (tampon dolu)
+[   212.63 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+
+... (77116 satır kısaltıldı; tam log "make experiments" ile yeniden üretilebilir) ...
+
+[ 59850.76 ms] [BEKLEME ] İş parçacığı C4, A için bekliyor (tampon dolu)
+[ 59850.77 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59850.77 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 4000932 değerini tüketti (Doluluk: 4/5)
+[ 59850.77 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59850.81 ms] [BEKLEME ] İş parçacığı C2, B için bekliyor (tampon dolu)
+[ 59850.83 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[ 59850.83 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1002045 değerini üretti (Doluluk: 5/5)
+[ 59850.83 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[ 59860.85 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59860.85 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1002042 değerini tüketti (Doluluk: 4/5)
+[ 59860.85 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59860.87 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[ 59860.87 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 3000942 değerini üretti (Doluluk: 5/5)
+[ 59860.87 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[ 59860.87 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[ 59860.87 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 3000940 değerini tüketti (Doluluk: 4/5)
+[ 59860.87 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[ 59860.90 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[ 59860.91 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini aldı
+[ 59860.91 ms] [ÜRETİM  ] İş parçacığı P3 -> B tamponuna 3000945 değerini üretti (Doluluk: 5/5)
+[ 59860.91 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini bıraktı
+[ 59870.93 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59870.93 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1002043 değerini tüketti (Doluluk: 4/5)
+[ 59870.93 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59870.94 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[ 59870.94 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 4000933 değerini üretti (Doluluk: 5/5)
+[ 59870.94 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[ 59870.94 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[ 59870.94 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 3000944 değerini tüketti (Doluluk: 4/5)
+[ 59870.94 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[ 59870.95 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini aldı
+[ 59870.95 ms] [ÜRETİM  ] İş parçacığı P4 -> B tamponuna 4000934 değerini üretti (Doluluk: 5/5)
+[ 59870.98 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini bıraktı
+[ 59870.98 ms] [BEKLEME ] İş parçacığı P3, B için bekliyor (tampon dolu)
+[ 59870.99 ms] [BEKLEME ] İş parçacığı C3, A için bekliyor (tampon dolu)
+[ 59881.01 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59881.01 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 3000944 değerini tüketti (Doluluk: 4/5)
+[ 59881.01 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59881.05 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[ 59881.05 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2002013 değerini üretti (Doluluk: 5/5)
+[ 59881.05 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[ 59881.05 ms] [BEKLEME ] İş parçacığı C4, A için bekliyor (tampon dolu)
+[ 59881.06 ms] [BEKLEME ] İş parçacığı P4, B için bekliyor (tampon dolu)
+[ 59891.09 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59891.09 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1002044 değerini tüketti (Doluluk: 4/5)
+[ 59891.09 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59891.16 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[ 59891.16 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1002046 değerini üretti (Doluluk: 5/5)
+[ 59891.17 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[ 59891.17 ms] [BEKLEME ] İş parçacığı P2, A için bekliyor (tampon dolu)
+[ 59901.17 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59901.17 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1002045 değerini tüketti (Doluluk: 4/5)
+[ 59901.17 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59901.20 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[ 59901.24 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 3000941 değerini üretti (Doluluk: 5/5)
+[ 59901.24 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[ 59901.24 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[ 59901.24 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 3000941 değerini tüketti (Doluluk: 4/5)
+[ 59901.24 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[ 59901.25 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[ 59901.25 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini aldı
+[ 59901.25 ms] [ÜRETİM  ] İş parçacığı C1 -> B tamponuna 3000943 değerini üretti (Doluluk: 5/5)
+[ 59901.25 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini bıraktı
+[ 59901.25 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini aldı
+[ 59901.26 ms] [TÜKETİM ] İş parçacığı C1 <- A tamponundan 3000942 değerini tüketti (Doluluk: 4/5)
+[ 59901.27 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini bıraktı
+[ 59901.36 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[ 59901.36 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 3000945 değerini üretti (Doluluk: 5/5)
+[ 59901.36 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[ 59901.37 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[ 59901.37 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 4000933 değerini tüketti (Doluluk: 4/5)
+[ 59901.37 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[ 59901.39 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini aldı
+[ 59901.39 ms] [ÜRETİM  ] İş parçacığı C2 -> B tamponuna 3000944 değerini üretti (Doluluk: 5/5)
+[ 59901.39 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini bıraktı
+[ 59901.40 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini aldı
+[ 59901.40 ms] [TÜKETİM ] İş parçacığı C2 <- A tamponundan 4000933 değerini tüketti (Doluluk: 4/5)
+[ 59901.40 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini bıraktı
+[ 59901.41 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[ 59901.41 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2002014 değerini üretti (Doluluk: 5/5)
+[ 59901.41 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[ 59911.25 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59911.25 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 2002013 değerini tüketti (Doluluk: 4/5)
+[ 59911.26 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59911.37 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[ 59911.37 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1002047 değerini üretti (Doluluk: 5/5)
+[ 59911.37 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[ 59911.39 ms] [BEKLEME ] İş parçacığı C3, A için bekliyor (tampon dolu)
+[ 59911.40 ms] [BEKLEME ] İş parçacığı C1, B için bekliyor (tampon dolu)
+[ 59911.48 ms] [BEKLEME ] İş parçacığı C2, B için bekliyor (tampon dolu)
+[ 59911.54 ms] [BEKLEME ] İş parçacığı P2, A için bekliyor (tampon dolu)
+[ 59911.54 ms] [BEKLEME ] İş parçacığı C4, A için bekliyor (tampon dolu)
+[ 59921.33 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59921.33 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1002046 değerini tüketti (Doluluk: 4/5)
+[ 59921.33 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59921.40 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[ 59921.40 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 3000942 değerini üretti (Doluluk: 5/5)
+[ 59921.40 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[ 59921.40 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[ 59921.40 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 1002039 değerini tüketti (Doluluk: 4/5)
+[ 59921.40 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[ 59921.43 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini aldı
+[ 59921.44 ms] [ÜRETİM  ] İş parçacığı P3 -> B tamponuna 3000946 değerini üretti (Doluluk: 5/5)
+[ 59921.44 ms] [SENKRON ] İş parçacığı P3, B_mutex kilidini bıraktı
+[ 59921.46 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[ 59931.42 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59931.42 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 3000941 değerini tüketti (Doluluk: 4/5)
+[ 59931.42 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59931.50 ms] [BEKLEME ] İş parçacığı P3, B için bekliyor (tampon dolu)
+[ 59931.50 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[ 59931.51 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2002015 değerini üretti (Doluluk: 5/5)
+[ 59931.51 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[ 59931.53 ms] [BEKLEME ] İş parçacığı C3, A için bekliyor (tampon dolu)
+[ 59941.50 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59941.51 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 3000945 değerini tüketti (Doluluk: 4/5)
+[ 59941.51 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59941.59 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[ 59941.59 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 4000934 değerini üretti (Doluluk: 5/5)
+[ 59941.59 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[ 59941.59 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[ 59941.60 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 3000945 değerini tüketti (Doluluk: 4/5)
+[ 59941.60 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[ 59941.60 ms] [BEKLEME ] İş parçacığı P2, A için bekliyor (tampon dolu)
+[ 59941.60 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini aldı
+[ 59941.60 ms] [ÜRETİM  ] İş parçacığı P4 -> B tamponuna 4000935 değerini üretti (Doluluk: 5/5)
+[ 59941.61 ms] [SENKRON ] İş parçacığı P4, B_mutex kilidini bıraktı
+[ 59951.73 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59951.73 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 2002014 değerini tüketti (Doluluk: 4/5)
+[ 59951.73 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59951.74 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[ 59951.74 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1002048 değerini üretti (Doluluk: 5/5)
+[ 59951.74 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[ 59951.79 ms] [BEKLEME ] İş parçacığı C4, A için bekliyor (tampon dolu)
+[ 59951.80 ms] [BEKLEME ] İş parçacığı P4, B için bekliyor (tampon dolu)
+[ 59961.84 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59961.85 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1002047 değerini tüketti (Doluluk: 4/5)
+[ 59961.85 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59961.86 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[ 59961.86 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1002049 değerini üretti (Doluluk: 5/5)
+[ 59961.86 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[ 59971.94 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[ 59971.96 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59971.96 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 3000942 değerini tüketti (Doluluk: 4/5)
+[ 59971.96 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59971.99 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[ 59971.99 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2002016 değerini üretti (Doluluk: 5/5)
+[ 59971.99 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[ 59982.06 ms] [BEKLEME ] İş parçacığı P2, A için bekliyor (tampon dolu)
+[ 59982.11 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59982.11 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 2002015 değerini tüketti (Doluluk: 4/5)
+[ 59982.11 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59982.14 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini aldı
+[ 59982.14 ms] [ÜRETİM  ] İş parçacığı C4 -> A tamponuna 3000946 değerini üretti (Doluluk: 5/5)
+[ 59982.14 ms] [SENKRON ] İş parçacığı C4, A_mutex kilidini bıraktı
+[ 59982.14 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini aldı
+[ 59982.14 ms] [TÜKETİM ] İş parçacığı C4 <- B tamponundan 4000934 değerini tüketti (Doluluk: 4/5)
+[ 59982.14 ms] [SENKRON ] İş parçacığı C4, B_mutex kilidini bıraktı
+[ 59982.17 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini aldı
+[ 59982.17 ms] [ÜRETİM  ] İş parçacığı C1 -> B tamponuna 3000943 değerini üretti (Doluluk: 5/5)
+[ 59982.17 ms] [SENKRON ] İş parçacığı C1, B_mutex kilidini bıraktı
+[ 59982.17 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini aldı
+[ 59982.18 ms] [TÜKETİM ] İş parçacığı C1 <- A tamponundan 4000934 değerini tüketti (Doluluk: 4/5)
+[ 59982.19 ms] [SENKRON ] İş parçacığı C1, A_mutex kilidini bıraktı
+[ 59982.23 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini aldı
+[ 59982.23 ms] [ÜRETİM  ] İş parçacığı C3 -> A tamponuna 1002040 değerini üretti (Doluluk: 5/5)
+[ 59982.23 ms] [SENKRON ] İş parçacığı C3, A_mutex kilidini bıraktı
+[ 59982.23 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini aldı
+[ 59982.23 ms] [TÜKETİM ] İş parçacığı C3 <- B tamponundan 3000943 değerini tüketti (Doluluk: 4/5)
+[ 59982.23 ms] [SENKRON ] İş parçacığı C3, B_mutex kilidini bıraktı
+[ 59982.24 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini aldı
+[ 59982.24 ms] [ÜRETİM  ] İş parçacığı C2 -> B tamponuna 4000934 değerini üretti (Doluluk: 5/5)
+[ 59982.24 ms] [SENKRON ] İş parçacığı C2, B_mutex kilidini bıraktı
+[ 59982.24 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini aldı
+[ 59982.24 ms] [TÜKETİM ] İş parçacığı C2 <- A tamponundan 1002048 değerini tüketti (Doluluk: 4/5)
+[ 59982.24 ms] [SENKRON ] İş parçacığı C2, A_mutex kilidini bıraktı
+[ 59982.26 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini aldı
+[ 59982.26 ms] [ÜRETİM  ] İş parçacığı P1 -> A tamponuna 1002050 değerini üretti (Doluluk: 5/5)
+[ 59982.27 ms] [SENKRON ] İş parçacığı P1, A_mutex kilidini bıraktı
+[ 59992.26 ms] [BEKLEME ] İş parçacığı C4, A için bekliyor (tampon dolu)
+[ 59992.28 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini aldı
+[ 59992.28 ms] [TÜKETİM ] İş parçacığı C5 <- A tamponundan 1002049 değerini tüketti (Doluluk: 4/5)
+[ 59992.29 ms] [SENKRON ] İş parçacığı C5, A_mutex kilidini bıraktı
+[ 59992.29 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini aldı
+[ 59992.29 ms] [ÜRETİM  ] İş parçacığı P2 -> A tamponuna 2002017 değerini üretti (Doluluk: 5/5)
+[ 59992.29 ms] [SENKRON ] İş parçacığı P2, A_mutex kilidini bıraktı
+[ 59992.30 ms] [BEKLEME ] İş parçacığı C1, B için bekliyor (tampon dolu)
+[ 59992.30 ms] [BEKLEME ] İş parçacığı C2, B için bekliyor (tampon dolu)
+[ 59992.31 ms] [BEKLEME ] İş parçacığı C3, A için bekliyor (tampon dolu)
+[ 59992.33 ms] [BEKLEME ] İş parçacığı P1, A için bekliyor (tampon dolu)
+[ 60001.26 ms] [BİLGİ   ] Çalışma süresi doldu. Sistem kapatılıyor...
+[ 60001.28 ms] [BİLGİ   ] Tüketici-Üretici C3 sonlandı.
+[ 60001.29 ms] [BİLGİ   ] Tüketici-Üretici C4 sonlandı.
+[ 60001.36 ms] [BİLGİ   ] Üretici P1 sonlandı (üretilen: 2050).
+[ 60001.37 ms] [BİLGİ   ] Üretici P3 sonlandı (üretilen: 946).
+[ 60001.38 ms] [BİLGİ   ] Üretici P4 sonlandı (üretilen: 935).
+[ 60001.39 ms] [BİLGİ   ] Tüketici-Üretici C2 sonlandı.
+[ 60001.40 ms] [BİLGİ   ] Tüketici-Üretici C1 sonlandı.
+[ 60002.46 ms] [BİLGİ   ] Tüketici C5 sonlandı.
+[ 60002.46 ms] [BİLGİ   ] Üretici P2 sonlandı (üretilen: 2017).
+[ 60027.89 ms] [BİLGİ   ] Kilitlenme izleyici sonlandı.
+
+================================================================================
+                         PERFORMANS ANALİZİ RAPORU
+================================================================================
+Çalışma süresi             : 60.00 sn
+Toplam üretilen öğe        : 11340
+Toplam tüketilen öğe       : 11330
+Üretim verimi              : 189.00 öğe/sn
+Tüketim verimi             : 188.83 öğe/sn
+Ortalama bekleme süresi    : 16.110 ms/işlem
+Toplam bloke olma süresi   : 365254.50 ms (tampon: 365253.84 ms, mutex: 0.66 ms)
+Bloke geçen süre oranı     : %67.64
+CPU kullanımı              : %0.78 (tek çekirdeğe göre)
+Kilitlenme sayısı          : 0 (sıklık: 0.00 /dk)
+
+Kaynak çekişmesi ve veri bütünlüğü (tampon bazında):
+  A[5]: mutex çekişmesi 6, dolu bekleme 6382, boş bekleme 5
+      eklenen 7700 = alınan 7695 + kalan 5 -> TUTARLI
+  B[5]: mutex çekişmesi 6, dolu bekleme 3283, boş bekleme 2
+      eklenen 3640 = alınan 3635 + kalan 5 -> TUTARLI
+
+İş parçacığı ayrıntıları (süreler ms):
+ID     | Üretilen | Tüketilen | Ort.bekleme | En uzun  | Tampon bloke | Mutex bloke | Geri çekilme
+-------+----------+-----------+-------------+----------+--------------+-------------+-------------
+P1     |     2050 |         0 |      19.150 |   101.05 |     39269.87 |        0.00 |            0
+P2     |     2017 |         0 |      19.639 |   141.33 |     39604.91 |        0.12 |            0
+P3     |      946 |         0 |      53.264 |   181.70 |     50438.57 |        0.09 |            0
+P4     |      935 |         0 |      54.005 |   171.80 |     50547.02 |        0.10 |            0
+C1     |      875 |       876 |      29.191 |   181.90 |     51139.14 |        0.02 |            0
+C2     |      884 |       885 |      28.842 |   212.67 |     51047.75 |        0.08 |            0
+C3     |     1812 |      1813 |      11.486 |   141.32 |     41640.37 |        0.02 |            0
+C4     |     1821 |      1822 |      11.404 |   151.36 |     41546.15 |        0.11 |            0
+C5     |        0 |      5934 |       0.007 |    20.17 |        20.05 |        0.14 |            0
+================================================================================
