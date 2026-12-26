@@ -22,11 +22,13 @@ void *producer_thread_func(void *arg) {
     while (atomic_load(p->running)) {
         /* 1. Üretim süresini sleep ile simüle et */
         sleep_ms(p->config->interval_ms);
+        /* Uyku sırasında sistem kapanmış olabilir; kapanıştan sonra yeni öğe üretme */
         if (!atomic_load(p->running)) {
             break;
         }
 
-        /* 2. Hangi üreticiden geldiği anlaşılan, artan bir tamsayı üret */
+        /* 2. Artan bir tamsayı üret. Üreticinin indisi ITEM_ID_BASE ile çarpıldığı
+         *    için değerin hangi üreticiden geldiği loglardan anlaşılır */
         int item = (p->ctx.index + 1) * ITEM_ID_BASE + produced + 1;
 
         /* 3. Tampona ekle; yalnızca kapanışta başarısız olur */
