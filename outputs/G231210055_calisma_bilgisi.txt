@@ -1,0 +1,7 @@
+Mürsel Bayram Saylan - G231210055
+Bu bilgisayarda Windows / MinGW GCC ile derlendi.
+Doğrulama: mingw32-make all test (tüm testler başarılı).
+Çalıştırma: .\os_sim.exe configs/sample.cfg outputs/G231210055_terminal_ciktisi.txt --quiet
+Örnek yapılandırma 20 saniye çalıştırıldı; çıkış kodu 0.
+Tam çalışma olayları ve performans raporu G231210055_terminal_ciktisi.txt dosyasındadır.
+Önceden bulunan grup çıktıları ve grup üyelerinin adları korunmuştur.
